@@ -1,18 +1,18 @@
 // // Завдання 1
 // // Напиши функцію delay(ms), яка повертає проміс, що переходить в стан "resolved" через ms мілісекунд. Значенням промісу, яке виповнилося має бути та кількість мілісекунд, яку передали під час виклику функції delay.
 
-// const delay = (ms) => {
-//     return new Promise((resolve, reject) => {
-//         resolve(ms)
-//     })
-// };
+const delay = (ms) => {
+    return new Promise((resolve, reject) => {
+        resolve(ms)
+    })
+};
 
-// const logger = time => console.log(`Resolved after ${time}ms`);
+const logge = time => console.log(`Resolved after ${time}ms`);
 
-// // Виклич функції для перевірки
-// delay(2000).then(logger); // Resolved after 2000ms
-// delay(1000).then(logger); // Resolved after 1000ms
-// delay(1500).then(logger); // Resolved after 1500ms
+// Виклич функції для перевірки
+delay(2000).then(logge); // Resolved after 2000ms
+delay(1000).then(logge); // Resolved after 1000ms
+delay(1500).then(logge); // Resolved after 1500ms
 
 // // Завдання 2
 // // Перепиши функцію toggleUserState() так, щоб вона не використовувала callback-функцію callback, а приймала всього два параметри allUsers і userName і повертала проміс.
@@ -47,33 +47,33 @@
 
 // // Promise
 
-// const users = [
-//   { name: "Mango", active: true },
-//   { name: "Poly", active: false },
-//   { name: "Ajax", active: true },
-//   { name: "Lux", active: false },
-// ];
+const users = [
+  { name: "Mango", active: true },
+  { name: "Poly", active: false },
+  { name: "Ajax", active: true },
+  { name: "Lux", active: false },
+];
 
-// const toggleUserState = (allUsers, userName) => {
-//   return new Promise((resolve, reject) => {
-//     const updatedUsers = allUsers.map((user) => {
-//       if (user.name === userName) {
-//         return { ...user, active: !user.active };
-//       } else {
-//         return user;
-//       }
-//     });
-//     resolve(updatedUsers);
-//   });
-// };
+const toggleUserState = (allUsers, userName) => {
+  return new Promise((resolve, reject) => {
+    const updatedUsers = allUsers.map((user) => {
+      if (user.name === userName) {
+        return { ...user, active: !user.active };
+      } else {
+        return user;
+      }
+    });
+    resolve(updatedUsers);
+  });
+};
 
-// const logger = (updatedUsers) => console.table(updatedUsers);
+const logger = (updatedUsers) => console.table(updatedUsers);
 
-// /*
-//  * Повинно працювати так
-//  */
-// toggleUserState(users, "Mango").then(logger);
-// toggleUserState(users, "Lux").then(logger);
+/*
+ * Повинно працювати так
+ */
+toggleUserState(users, "Mango").then(logger);
+toggleUserState(users, "Lux").then(logger);
 
 // Завдання 3
 // Перепиши функцію makeTransaction() так, щоб вона не використовувала callback-функції onSuccess і onError, а приймала всього один параметр transaction і повертала проміс.
@@ -128,7 +128,7 @@ const makeTransaction = (transaction) => {
       const canProcess = Math.random() > 0.3;
 
       if (canProcess) {
-        resolve(transaction.id, delay);
+        resolve({ id: transaction.id, time: delay });
       } else {
         reject(transaction.id);
       }
@@ -136,8 +136,8 @@ const makeTransaction = (transaction) => {
   });
 };
 
-const logSuccess = (id, time) => {
-  console.log(`Transaction ${id} processed in ${time}ms`);
+const logSuccess = ({id, time}) => {
+  console.log(`Transaction ${id} processed in ${time} ms`);
 };
 
 const logError = (id) => {
